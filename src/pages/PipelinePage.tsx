@@ -129,7 +129,7 @@ export function PipelinePage() {
 
       {/* Desktop / Tablet horizontal Kanban board */}
       <div className="hidden md:block overflow-x-auto pb-3 thin-scrollbar -mx-1 px-1">
-        <div className="grid grid-cols-5 gap-3 min-w-[920px]">
+        <div className="grid grid-cols-5 gap-3 min-w-[1120px]">
           {APPLICATION_STATUSES.map((status) => (
             <KanbanColumn
               key={status}

@@ -72,30 +72,30 @@ export function KanbanColumn({
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
       className={cn(
-        'flex flex-col rounded-xl border bg-slate-50/80 p-3 transition-colors min-h-[380px] dark:bg-[#0F1218]/90',
+        'flex flex-col rounded-xl border bg-slate-50/80 p-2.5 transition-colors min-h-[380px] dark:bg-[#0F1218]/90',
         isDragOver
           ? 'border-indigo-400 bg-indigo-50/50 ring-2 ring-indigo-500/20 dark:border-indigo-500/70 dark:bg-indigo-500/10'
           : 'border-slate-200/80 dark:border-[#1E2330]'
       )}
     >
       {/* Column header */}
-      <div className="mb-3 flex items-center justify-between gap-2 px-1">
-        <div className="flex items-center gap-2 min-w-0">
+      <div className="mb-3 flex items-center justify-between gap-1.5 px-1">
+        <div className="flex items-center gap-1.5 min-w-0">
           <span
             className={cn('h-2 w-2 rounded-full shrink-0', COLUMN_DOT_COLORS[status])}
             aria-hidden="true"
           />
-          <h3 className="truncate text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-200">
+          <h3 className="text-[11px] font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-200 whitespace-nowrap">
             {status}
           </h3>
-          <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-white px-1.5 text-[11px] font-semibold text-slate-600 border border-slate-200/70 tabular-nums dark:bg-[#161A23] dark:text-slate-300 dark:border-[#252B38]">
+          <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-white px-1.5 text-[11px] font-semibold text-slate-600 border border-slate-200/70 tabular-nums shrink-0 dark:bg-[#161A23] dark:text-slate-300 dark:border-[#252B38]">
             {applications.length}
           </span>
         </div>
         <button
           type="button"
           onClick={() => onQuickAdd(status)}
-          className="rounded-md p-1 text-slate-400 hover:bg-white hover:text-slate-700 dark:hover:bg-[#1B202C] dark:hover:text-slate-200 cursor-pointer"
+          className="rounded-md p-1 text-slate-400 hover:bg-white hover:text-slate-700 shrink-0 dark:hover:bg-[#1B202C] dark:hover:text-slate-200 cursor-pointer"
           aria-label={`Add application to ${status}`}
           title={`Add to ${status}`}
         >
@@ -135,35 +135,15 @@ export function KanbanColumn({
                 )}
               >
                 <div className="space-y-2">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <CompanyAvatar company={app.company} size="sm" />
-                      <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
-                        {app.company}
-                      </p>
-                    </div>
-                    <div className="flex items-center shrink-0">
-                      <GripVertical
-                        className="h-3.5 w-3.5 text-slate-300 group-hover:text-slate-400 dark:text-slate-600 dark:group-hover:text-slate-500 mr-0.5"
-                        aria-hidden="true"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => onEdit(app)}
-                        className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200 cursor-pointer"
-                        aria-label={`Edit ${app.company}`}
-                      >
-                        <Pencil className="h-3.5 w-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onDelete(app)}
-                        className="rounded-md p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/15 dark:hover:text-rose-400 cursor-pointer"
-                        aria-label={`Delete ${app.company}`}
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
+                  {/* Full-width company identity */}
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <CompanyAvatar company={app.company} size="sm" />
+                    <p
+                      className="text-sm font-semibold leading-snug text-slate-900 dark:text-slate-100 break-words min-w-0"
+                      title={app.company}
+                    >
+                      {app.company}
+                    </p>
                   </div>
 
                   <p className="line-clamp-2 text-xs text-slate-600 dark:text-slate-400 leading-snug">
@@ -186,8 +166,8 @@ export function KanbanColumn({
                     </div>
                   ) : null}
 
-                  {/* Accessible full-width move control */}
-                  <div className="pt-2 border-t border-slate-100 dark:border-[#1F2533]">
+                  {/* Accessible full-width move control + card actions */}
+                  <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-[#1F2533]">
                     <select
                       aria-label={`Move ${app.company} ${app.role} to column`}
                       value={app.status}
@@ -202,6 +182,33 @@ export function KanbanColumn({
                         </option>
                       ))}
                     </select>
+
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="inline-flex items-center gap-1 text-slate-400 dark:text-slate-500 select-none">
+                        <GripVertical className="h-3 w-3" aria-hidden="true" />
+                        Drag
+                      </span>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => onEdit(app)}
+                          className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200 cursor-pointer"
+                          aria-label={`Edit ${app.company}`}
+                        >
+                          <Pencil className="h-3 w-3" />
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onDelete(app)}
+                          className="rounded-md p-1 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/15 dark:hover:text-rose-400 cursor-pointer"
+                          aria-label={`Delete ${app.company}`}
+                          title="Delete application"
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </article>
