@@ -139,12 +139,17 @@ src/
 
 ## AI Tools Used & How They Were Used
 
-This project was built with **Antigravity** (AI coding assistant) acting as a pair-programming tool to:
-- Scaffold the Vite + React + TypeScript + Tailwind CSS architecture and modular component structure.
-- Draft reusable TypeScript interfaces, utility functions (metrics, filtering, validation, date formatting), and React Context hooks.
-- Accelerate implementation of responsive UI views, Recharts configurations, dark mode styling, and accessibility attributes.
-- Run automated browser verification to test CRUD flows, form validation, LocalStorage persistence, mobile layout widths, and console health, followed by targeted visual polish fixes.
+**ChatGPT** was used as an AI development assistant throughout the project to:
 
+- Guide the step-by-step development of the website, from initial planning to final implementation.
+- Brainstorm UI/UX design ideas, dashboard layouts, colour schemes, and visual styling.
+- Help plan the application architecture and organize reusable React components.
+- Assist with writing and refining TypeScript, React logic, and utility functions.
+- Improve UI design, responsiveness, and overall user experience.
+- Debug errors, understand implementation issues, and improve code quality.
+- Review functionality, including CRUD operations, form validation, and LocalStorage persistence.
+
+AI assistance was used for design inspiration, development guidance, and problem-solving. The implementation was reviewed and tested before submission.
 ---
 
 ## Known Limitations
